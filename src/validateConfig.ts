@@ -176,7 +176,39 @@ const translationProblems = (
   return problems;
 };
 
-export const validateConfig = (
+const isObject = (value: unknown): boolean =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const structureProblems = (config: unknown): string[] => {
+  if (!isObject(config)) {
+    return ["config.json must be a JSON object."];
+  }
+
+  const candidate = config as Partial<ConfigData>;
+  const problems: string[] = [];
+
+  if (!isObject(candidate.quadrants)) {
+    problems.push('config.json is missing the "quadrants" object.');
+  }
+
+  if (!isObject(candidate.quadrantsMap)) {
+    problems.push('config.json is missing the "quadrantsMap" object.');
+  }
+
+  if (!Array.isArray(candidate.rings)) {
+    problems.push('config.json is missing the "rings" array.');
+  }
+
+  if (!Array.isArray(candidate.chartConfig?.ringsAttributes)) {
+    problems.push(
+      'config.json is missing the "chartConfig.ringsAttributes" array.'
+    );
+  }
+
+  return problems;
+};
+
+const semanticProblems = (
   config: ConfigData,
   hasTranslation: HasTranslation
 ): string[] => [
@@ -188,3 +220,16 @@ export const validateConfig = (
   ...ringGeometryProblems(config),
   ...translationProblems(config, hasTranslation),
 ];
+
+export const validateConfig = (
+  config: ConfigData,
+  hasTranslation: HasTranslation
+): string[] => {
+  const structural = structureProblems(config);
+
+  if (structural.length > 0) {
+    return structural;
+  }
+
+  return semanticProblems(config, hasTranslation);
+};

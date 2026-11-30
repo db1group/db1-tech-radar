@@ -238,6 +238,64 @@ describe("validateConfig", () => {
     expect(problems.length).toBeGreaterThanOrEqual(3);
   });
 
+  it.each([
+    ["quadrants", 'config.json is missing the "quadrants" object.'],
+    ["quadrantsMap", 'config.json is missing the "quadrantsMap" object.'],
+    ["rings", 'config.json is missing the "rings" array.'],
+  ])(
+    "should name the missing top-level key %s instead of throwing",
+    (key, message) => {
+      const config = clone(published) as unknown as Record<string, unknown>;
+      delete config[key];
+
+      expect(
+        validateConfig(config as unknown as ConfigData, hasTranslation)
+      ).toEqual([message]);
+    }
+  );
+
+  it("should name a missing chartConfig.ringsAttributes instead of throwing", () => {
+    const config = clone(published);
+    delete (config.chartConfig as Partial<ConfigData["chartConfig"]>)
+      .ringsAttributes;
+
+    expect(validateConfig(config, hasTranslation)).toEqual([
+      'config.json is missing the "chartConfig.ringsAttributes" array.',
+    ]);
+  });
+
+  it("should name a missing chartConfig instead of throwing", () => {
+    const config = clone(published) as unknown as Record<string, unknown>;
+    delete config.chartConfig;
+
+    expect(
+      validateConfig(config as unknown as ConfigData, hasTranslation)
+    ).toEqual([
+      'config.json is missing the "chartConfig.ringsAttributes" array.',
+    ]);
+  });
+
+  it("should name a key of the wrong type instead of throwing", () => {
+    const config = clone(published) as unknown as Record<string, unknown>;
+    config.quadrantsMap = [];
+
+    expect(
+      validateConfig(config as unknown as ConfigData, hasTranslation)
+    ).toEqual(['config.json is missing the "quadrantsMap" object.']);
+  });
+
+  it("should list every missing top-level key at once", () => {
+    expect(
+      validateConfig({} as unknown as ConfigData, hasTranslation)
+    ).toHaveLength(4);
+  });
+
+  it("should reject a config.json that is not an object", () => {
+    expect(
+      validateConfig(null as unknown as ConfigData, hasTranslation)
+    ).toEqual(["config.json must be a JSON object."]);
+  });
+
   it.each([1, 3, 5, 6])(
     "should return no problem for a well-formed config with %i quadrants",
     (count) => {

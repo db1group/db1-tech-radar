@@ -10,16 +10,18 @@
 
 Cada item diz o que é e o que deixa de funcionar no domínio se ele faltar.
 
-- **`chartConfig` em `public/config.json`** — raio e espessura por anel; a quantidade de entradas
-  em `ringsAttributes` precisa acompanhar a de anéis, senão o cálculo do raio do ponto lê posição
-  inexistente.
+- **`chartConfig` em `public/config.json`** — raio e espessura por anel; uma entrada em
+  `ringsAttributes` por anel, com raios crescentes, verificada no carregamento por
+  `validateConfig` e no deploy por `src/validateConfig.test.ts`.
 
 - **Camada de roteamento interna (`Link` + `react-router-dom`)** — cada ponto é um link para a
   página do item; sem ela o gráfico vira ilustração sem navegação.
 
 - **Convenção de testes do projeto** — a geometria é a lógica mais densa do projeto e pede teste
-  unitário que verifique se o ponto cai no setor correto; sem ele a quebra só aparece em produção,
-  porque nada valida a geometria em tempo de build.
+  unitário que verifique se o ponto cai no setor correto. A configuração (anéis, teto de seis
+  quadrantes, slots contíguos) é verificada no carregamento por `validateConfig` e no deploy por
+  `src/validateConfig.test.ts`; a matemática do desenho tem a sua trava em `geometry.test.tsx`,
+  `blips.test.tsx` e no teste de integração de `RadarGrid.test.tsx`.
 
 - **Documentação técnica do componente do gráfico** — a geometria única dos setores, o slot de
   tela de cada quadrante e a trava de retrocompatibilidade em `src/components/Chart/` guardam a

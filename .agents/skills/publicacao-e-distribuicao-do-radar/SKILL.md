@@ -6,7 +6,7 @@ description: >
   bucket S3, invalidação do cache da distribuição CloudFront, raiz de publicação e identificador
   de build. Carregue ao mexer em deploy, pipeline, publicação, bucket, CDN, cache, `PUBLIC_URL` ou
   `REACT_APP_BUILDHASH`, e ao investigar alteração que não aparece no site, URL profunda quebrada
-  ou tela em branco em produção.
+  ou tela de erro de carregamento em produção.
 metadata:
   author: clovis-cli
   type: domain-skill
@@ -133,9 +133,9 @@ duas coisas ao mesmo tempo: o prefixo de todas as rotas do navegador e o endere�
 de dados.
 
 Divergência entre a raiz usada na compilação e o caminho real de publicação quebra o carregamento
-dos dados. O sintoma é uma **tela em branco sem mensagem de erro**: a aplicação não renderiza nada
-enquanto não tiver o acervo e a configuração, e a falha de carga é registrada apenas no console do
-navegador. Publicar em um subcaminho exige recompilar com a raiz correspondente.
+dos dados. O sintoma é a **tela de erro de carregamento**, que nomeia o arquivo que não pôde ser
+baixado ou interpretado (`config.json`, `db1-opinion.json` ou `messages.json`), com o detalhe da
+falha no console do navegador. Publicar em um subcaminho exige recompilar com a raiz correspondente.
 
 ### 8. Toda URL do site é servida pelo mesmo documento inicial
 

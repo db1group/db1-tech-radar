@@ -16,9 +16,9 @@ componente e não acompanha estas fronteiras: um mesmo domínio costuma atravess
 
 ## 1. Taxonomia de Quadrantes e Anéis
 
-**Objetivo de negócio.** Definir os eixos de classificação do radar — os quatro quadrantes
-temáticos e os quatro anéis de maturidade — com o nome, a cor, a posição e a descrição de
-cada um. É o vocabulário que toda opinião precisa respeitar para existir no radar.
+**Objetivo de negócio.** Definir os eixos de classificação do radar — um conjunto configurável
+de um a seis quadrantes temáticos (quatro publicados hoje) e os quatro anéis de maturidade — com o
+nome, a cor, a posição, o slot de tela e a descrição de cada um. É o vocabulário que toda opinião precisa respeitar para existir no radar.
 
 **Evidência no código.**
 - `public/config.json` — quadrantes `languages-and-frameworks`, `methods-and-patterns`,
@@ -151,17 +151,16 @@ ponto posicionado no cruzamento do seu quadrante com o seu anel, legendado e nav
 ponto ao passar o mouse).
 
 **Dependências técnicas do domínio.**
-- `chartConfig` em `public/config.json` — raio e espessura por anel; a quantidade de entradas
-  em `ringsAttributes` precisa acompanhar a de anéis, senão o cálculo do raio do ponto lê
-  posição inexistente.
+- `chartConfig` em `public/config.json` — raio e espessura por anel; uma entrada em
+  `ringsAttributes` por anel, com raios crescentes. `validateConfig` acusa a divergência no
+  carregamento e o teste do config publicado a bloqueia no deploy.
 - Camada de roteamento interna (`Link` + `react-router-dom`) — cada ponto é um link para a
   página do item; sem ela o gráfico vira ilustração sem navegação.
 - Convenção de testes (skill `estrategia-de-testes`) — a geometria é a lógica mais densa do
   projeto e pede teste unitário que verifique se o ponto cai no setor correto.
-- Componente do gráfico (skill `componente-grafico-do-radar`) — a reescrita da geometria para
-  suportar de um a seis quadrantes, em andamento nas branches `feat/us1-shared-geometry` e
-  seguintes, registra ali o porquê da escolha e exige o desenho idêntico ao atual quando houver
-  quatro quadrantes.
+- Componente do gráfico (skill `componente-grafico-do-radar`) — a geometria única que desenha
+  de um a seis quadrantes a partir do slot de tela, o porquê das escolhas e a exigência de o
+  desenho permanecer idêntico ao publicado quando houver quatro quadrantes.
 
 **Nível de confiança.** `high` — geometria e regras legíveis diretamente no componente.
 

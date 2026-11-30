@@ -11,17 +11,19 @@
 Cada item diz o que é e o que deixa de funcionar no domínio se ele faltar.
 
 - **`public/config.json` servido como estático** — a aplicação só renderiza qualquer página
-  depois de carregar esse arquivo; sem ele a aplicação não monta tela nenhuma e o site fica em
-  branco. É de lá que vêm o conjunto de quadrantes, o conjunto ordenado de anéis, o interruptor
+  depois de carregar esse arquivo; sem ele, ou com ele inválido, a aplicação mostra a tela de
+  erro no lugar do radar. É de lá que vêm o conjunto de quadrantes, o conjunto ordenado de anéis, o interruptor
   de anéis vazios e os atributos de cada quadrante.
 
 - **Arquivos de tradução `src/i18n/translations/*.json`** — guardam o rótulo e a descrição de
   cada quadrante e anel; sem a chave de um quadrante a validação da configuração mostra a tela de
   erro, e sem a chave de um anel o rótulo aparece como a própria chave crua na interface.
 
-- **Convenção de testes do projeto** — mudar a taxonomia exige teste unitário sobre quem a lê
-  (resolução de rótulo, agrupamentos por quadrante e anel); sem ele a quebra só aparece em
-  produção, porque nada valida a configuração em tempo de build.
+- **Convenção de testes do projeto** — as regras da configuração são verificadas no carregamento
+  por `validateConfig` e bloqueadas no deploy pelo teste do config publicado
+  (`src/validateConfig.test.ts`); quem lê a taxonomia (resolução de rótulo, agrupamentos por
+  quadrante e anel) continua precisando do seu próprio teste unitário, porque a validação não
+  cobre o comportamento desses leitores.
 
 - **Camada de internacionalização inicializada com os três idiomas** — é ela que resolve
   `quadrants.<slug>` e `rings.<slug>` para o idioma ativo e que decide o idioma inicial. Sem a

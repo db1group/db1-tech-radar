@@ -12,8 +12,8 @@ Cada item diz o que é e o que deixa de funcionar no domínio se ele faltar.
 
 - **`public/config.json` servido como estático** — a aplicação só renderiza qualquer página
   depois de carregar esse arquivo; sem ele, ou com ele inválido, a aplicação mostra a tela de
-  erro no lugar do radar. É de lá que vêm o conjunto de quadrantes, o conjunto ordenado de anéis, o interruptor
-  de anéis vazios e os atributos de cada quadrante.
+  erro no lugar do radar. É de lá que vêm o conjunto de quadrantes, o conjunto ordenado de anéis,
+  o interruptor de anéis vazios e os atributos de cada quadrante.
 
 - **Arquivos de tradução `src/i18n/translations/*.json`** — guardam o rótulo e a descrição de
   cada quadrante e anel; sem a chave de um quadrante a validação da configuração mostra a tela de

@@ -275,6 +275,10 @@ mensagem legível que nomeia o campo, o slug e o valor. Os problemas aparecem nu
 lugar do radar e são registrados no console do navegador. Cada restrição abaixo é uma das regras
 conferidas:
 
+- **A estrutura vem antes das regras.** O documento é um objeto com `quadrants` e `quadrantsMap`
+  como objetos e `rings` e `chartConfig.ringsAttributes` como listas. Uma chave ausente ou de tipo
+  errado é nomeada na tela de erro, e as demais regras só são conferidas depois que a estrutura
+  está completa, porque todas leem essas chaves.
 - **Os dois mapas de quadrante declaram o mesmo conjunto de slugs.** Um slug presente só no mapa
   de nomes tem página própria mas não é desenhado; presente só no mapa de atributos, é desenhado
   mas não tem página nem listagem. A validação nomeia o slug e o mapa em que ele sobra.

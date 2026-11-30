@@ -18,7 +18,8 @@ componente e não acompanha estas fronteiras: um mesmo domínio costuma atravess
 
 **Objetivo de negócio.** Definir os eixos de classificação do radar — um conjunto configurável
 de um a seis quadrantes temáticos (quatro publicados hoje) e os quatro anéis de maturidade — com o
-nome, a cor, a posição, o slot de tela e a descrição de cada um. É o vocabulário que toda opinião precisa respeitar para existir no radar.
+nome, a cor, a posição, o slot de tela e a descrição de cada um. É o vocabulário que toda opinião
+precisa respeitar para existir no radar.
 
 **Evidência no código.**
 - `public/config.json` — quadrantes `languages-and-frameworks`, `methods-and-patterns`,

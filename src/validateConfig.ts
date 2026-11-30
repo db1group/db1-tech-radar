@@ -179,6 +179,55 @@ const translationProblems = (
 const isObject = (value: unknown): boolean =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+const entryProblems = (candidate: Partial<ConfigData>): string[] => {
+  const problems: string[] = [];
+
+  if (isObject(candidate.quadrants)) {
+    Object.entries(candidate.quadrants as object).forEach(([slug, name]) => {
+      if (typeof name !== "string") {
+        problems.push(`quadrants entry "${slug}" must be a string.`);
+      }
+    });
+  }
+
+  if (isObject(candidate.quadrantsMap)) {
+    Object.entries(candidate.quadrantsMap as object).forEach(
+      ([slug, quadrant]) => {
+        if (!isObject(quadrant)) {
+          problems.push(`quadrantsMap entry "${slug}" must be an object.`);
+        }
+      }
+    );
+  }
+
+  if (Array.isArray(candidate.rings)) {
+    candidate.rings.forEach((ring: unknown, index) => {
+      if (typeof ring !== "string") {
+        problems.push(`rings entry ${index} must be a string.`);
+      }
+    });
+  }
+
+  const ringsAttributes: unknown = candidate.chartConfig?.ringsAttributes;
+
+  if (Array.isArray(ringsAttributes)) {
+    ringsAttributes.forEach(
+      (attributes: unknown, index) => {
+        if (
+          !isObject(attributes) ||
+          typeof (attributes as { radius?: unknown }).radius !== "number"
+        ) {
+          problems.push(
+            `chartConfig.ringsAttributes entry ${index} must be an object with a numeric "radius".`
+          );
+        }
+      }
+    );
+  }
+
+  return problems;
+};
+
 const structureProblems = (config: unknown): string[] => {
   if (!isObject(config)) {
     return ["config.json must be a JSON object."];
@@ -205,7 +254,7 @@ const structureProblems = (config: unknown): string[] => {
     );
   }
 
-  return problems;
+  return [...problems, ...entryProblems(candidate)];
 };
 
 const semanticProblems = (

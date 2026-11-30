@@ -284,6 +284,48 @@ describe("validateConfig", () => {
     ).toEqual(['config.json is missing the "quadrantsMap" object.']);
   });
 
+  it("should name a quadrantsMap entry that is not an object instead of throwing", () => {
+    const config = clone(published);
+    (config.quadrantsMap as Record<string, unknown>)["tools"] = null;
+
+    expect(validateConfig(config, hasTranslation)).toEqual([
+      'quadrantsMap entry "tools" must be an object.',
+    ]);
+  });
+
+  it("should name a quadrants entry that is not a string", () => {
+    const config = clone(published);
+    (config.quadrants as Record<string, unknown>)["tools"] = null;
+
+    expect(validateConfig(config, hasTranslation)).toEqual([
+      'quadrants entry "tools" must be a string.',
+    ]);
+  });
+
+  it("should name a rings entry that is not a string", () => {
+    const config = clone(published);
+    (config.rings as unknown[])[1] = null;
+
+    expect(validateConfig(config, hasTranslation)).toEqual([
+      "rings entry 1 must be a string.",
+    ]);
+  });
+
+  it.each([
+    ["null", null],
+    ["without a numeric radius", { arcWidth: 6 }],
+  ])(
+    "should name a ringsAttributes entry %s instead of throwing",
+    (_label, entry) => {
+      const config = clone(published);
+      (config.chartConfig.ringsAttributes as unknown[])[2] = entry;
+
+      expect(validateConfig(config, hasTranslation)).toEqual([
+        'chartConfig.ringsAttributes entry 2 must be an object with a numeric "radius".',
+      ]);
+    }
+  );
+
   it("should list every missing top-level key at once", () => {
     expect(
       validateConfig({} as unknown as ConfigData, hasTranslation)

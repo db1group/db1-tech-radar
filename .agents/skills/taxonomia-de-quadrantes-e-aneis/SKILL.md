@@ -276,9 +276,11 @@ lugar do radar e são registrados no console do navegador. Cada restrição abai
 conferidas:
 
 - **A estrutura vem antes das regras.** O documento é um objeto com `quadrants` e `quadrantsMap`
-  como objetos e `rings` e `chartConfig.ringsAttributes` como listas. Uma chave ausente ou de tipo
-  errado é nomeada na tela de erro, e as demais regras só são conferidas depois que a estrutura
-  está completa, porque todas leem essas chaves.
+  como objetos e `rings` e `chartConfig.ringsAttributes` como listas. Dentro delas, cada nome em
+  `quadrants` e cada slug em `rings` é texto, cada entrada de `quadrantsMap` é um objeto e cada
+  entrada de `ringsAttributes` é um objeto com `radius` numérico. Uma chave ou entrada ausente ou de
+  tipo errado é nomeada na tela de erro, pelo slug ou pelo índice, e as demais regras só são
+  conferidas depois que a estrutura está completa, porque todas leem essas chaves.
 - **Os dois mapas de quadrante declaram o mesmo conjunto de slugs.** Um slug presente só no mapa
   de nomes tem página própria mas não é desenhado; presente só no mapa de atributos, é desenhado
   mas não tem página nem listagem. A validação nomeia o slug e o mapa em que ele sobra.

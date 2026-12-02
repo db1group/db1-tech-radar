@@ -45,7 +45,8 @@ Cada item diz o que é e o que deixa de funcionar no domínio se ele faltar.
 - **`public/config.json` servido como estático** — a lista de quadrantes decide quais páginas de
   quadrante existem e a ordem dos blocos na página inicial; a lista ordenada de anéis alimenta o
   agrupamento das listagens e as opções do filtro por anel; o interruptor de anel vazio decide se
-  anel sem item aparece. Sem esse arquivo a aplicação não monta tela nenhuma.
+  anel sem item aparece. Sem esse arquivo a aplicação mostra a tela de erro de carregamento no
+  lugar do site.
 
 - **`public/db1-opinion.json` servido como estático** — define quais páginas de item existem, o que
   cada listagem apresenta e sobre o que a busca age. Sem o acervo nenhuma página renderiza.

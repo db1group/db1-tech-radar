@@ -40,3 +40,24 @@ angular das posições 1 a 4 percorre o círculo embaralhada: a posição 1 ocup
 360°, a 2 o de 0° a 90°, a 3 o de 180° a 270° e a 4 o de 90° a 180°. Uma fórmula sequencial
 aplicada direto sobre `position` trocaria os quatro quadrantes de lugar no site publicado. Por
 isso o lugar no círculo vem de uma chave própria, `order`, e a `position` publicada não muda.
+
+## Lugar do bloco de rótulo pelo slot de tela
+
+O bloco de rótulo segue o mesmo slot de tela do setor, por uma tabela de lugares em
+`radar-grid.scss` portada da v5 da AOE (PR #502, Apache-2.0), com teto de seis quadrantes. Bloco e
+setor ficam do mesmo lado por construção: reordenar o desenho leva o bloco junto. O teto é de
+layout, não de geometria — a repartição do círculo segue genérica para qualquer N. Alternativas
+descartadas:
+
+- **Calcular o lugar de cada bloco em tempo de renderização**, a partir do ângulo médio do setor,
+  sem teto. O lugar do bloco não é função contínua do ângulo: ele precisa cair em uma das regiões
+  livres da caixa do gráfico — canto, meio de lateral ou centro inferior —, e cada uma exige
+  espaço reservado próprio no contêiner. A fórmula produziria blocos sobre o círculo e trocaria
+  uma tabela legível por um cálculo que a conferência visual teria de refazer a cada quantidade.
+- **Manter a escolha pela posição exibida**, apenas com mais entradas na tabela. A posição é dado
+  editorial, livre para ser renumerada, e o setor é dado de tela; enquanto os dois coincidirem por
+  consequência, o layout está certo por acaso, e na primeira reordenação do desenho o bloco fica
+  do lado errado sem que nada acuse.
+- **Encolher o bloco nas quantidades altas**, com largura menor em vez de espaço reservado no
+  contêiner. A descrição longa do quadrante passaria a quebrar de forma diferente em cada
+  taxonomia, e o texto publicado deixaria de ter uma única largura de referência.

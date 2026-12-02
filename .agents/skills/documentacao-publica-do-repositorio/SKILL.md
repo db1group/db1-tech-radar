@@ -121,11 +121,9 @@ alteração neles, confira:
 
 ### Legado a corrigir ao tocar nos documentos
 
-Três afirmações publicadas hoje não correspondem ao repositório. Ao editar o documento em que cada
-uma vive, corrija-a na mesma alteração:
+Duas afirmações publicadas hoje no `README.md` não correspondem ao repositório. Ao editar o
+documento, corrija-as na mesma alteração:
 
-- o `CONTRIBUTING.md` manda fazer fork de `github.com/db1group/dgs-tech-radar`; o repositório
-  publicado é `github.com/db1group/db1-tech-radar`;
 - a lista de passos do `README.md` manda alterar "the Markdown files"; o acervo é o documento único
   `public/db1-opinion.json`;
 - o `README.md` oferece `npm install` ao lado de `yarn install`; a instalação é com Yarn, que é o
